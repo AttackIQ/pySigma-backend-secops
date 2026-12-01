@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/Status-pre--release-orange)
 ![PyPI version](https://badge.fury.io/py/pysigma-backend-secops.svg)
 ![Python versions](https://img.shields.io/pypi/pyversions/pysigma-backend-secops.svg)
-![pySigma version](https://img.shields.io/badge/pySigma-%3E%3D0.11.17-blue)
+![pySigma version](https://img.shields.io/badge/pySigma-1.x%20%7C%202.x-blue)
 ![License](https://img.shields.io/github/license/AttackIQ/pySigma-backend-secops.svg)
 
 ## Contents
@@ -25,7 +25,7 @@
 
 ## 📖 Overview
 
-The **pySigma SecOps Backend** transforms Sigma Rules into UDM queries and YARA-L 2.0 for Google SecOps, formally Chronicle.
+The **pySigma SecOps Backend** transforms Sigma Rules into UDM queries and YARA-L 2.0 for Google SecOps, formerly Chronicle.
 
 ### 🔑 Key Features
 
@@ -47,7 +47,7 @@ The **pySigma SecOps Backend** transforms Sigma Rules into UDM queries and YARA-
    pip install pysigma-backend-secops
    ```
 
-   > **Note:** This package requires `pySigma` version 0.11.17 or higher.
+   > **Note:** This package requires `pySigma` 1.x or 2.x. pySigma 2.x requires Python 3.11 or newer, so on Python 3.10 pip installs pySigma 1.x. pySigma 2.x checks regular expressions with Google's RE2 engine by default, which rejects some Python regex features such as lookaheads (`(?=...)`).
 
 2. Convert a Sigma rule to Google SecOps UDM query using sigma-cli:
 

@@ -9,9 +9,15 @@ on:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ 'ubuntu-24.04' ]
         python-version: [ '3.10', '3.11', '3.12', '3.13' ]
+        pysigma-version: [ '1', '2' ]
+        exclude:
+          # pySigma 2.x requires Python 3.11 or newer
+          - python-version: '3.10'
+            pysigma-version: '2'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v2
@@ -24,13 +30,15 @@ jobs:
           cache: poetry
       - name: Install dependencies
         run: poetry install
+      - name: Install latest pySigma ${{ matrix.pysigma-version }}.x
+        run: poetry run pip install --upgrade "pysigma==${{ matrix.pysigma-version }}.*"
       - name: Run tests
         run: poetry run pytest --cov=sigma --cov-report term --cov-report xml:cov.xml -vv
       - name: Store coverage for badge
         if: ${{ runner.os == 'Linux' }}
         run: poetry run python print-coverage.py >> $GITHUB_ENV
       - name: Create coverage badge
-        if: ${{ github.repository == 'AttackIQ/pySigma-backend-secops' && github.event_name == 'push' && runner.os == 'Linux' && matrix.python-version == '3.13' }}
+        if: ${{ github.repository == 'AttackIQ/pySigma-backend-secops' && github.event_name == 'push' && runner.os == 'Linux' && matrix.python-version == '3.13' && matrix.pysigma-version == '2' }}
         uses: schneegans/dynamic-badges-action@v1.1.0
         with:
           auth: ${{ secrets.GIST_SECRET }}

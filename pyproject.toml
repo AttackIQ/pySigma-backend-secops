@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "pySigma-backend-secops"
-version = "1.0.0"
+version = "1.0.1"
 description = "pySigma Google SecOps Backend"
 authors = ["Stephen Lincoln <stephen@detections.ai>"]
 license = "LGPL-3.0-only"
@@ -12,7 +12,7 @@ include = ["sigma/pipelines/secops/udm_field_schema.json"]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-pysigma = "^1.0.0"
+pysigma = ">=1.0.0,<3.0.0"
 importlib-resources = "*"
 
 [tool.poetry.group.dev.dependencies]
