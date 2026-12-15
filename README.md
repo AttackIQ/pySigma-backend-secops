@@ -66,7 +66,7 @@ It was originally developed by Stephen Lincoln at AttackIQ. See the
    > pip install --force-reinstall --no-deps pysigma-backend-google-secops
    > ```
 
-   **Note:** pySigma checks regular expressions with Google's RE2 engine by default, which rejects some Python regex features such as lookaheads (`(?=...)`). Python 3.15 is not supported yet because pySigma's `google-re2` dependency has no build for it (see [issue #8](https://github.com/seanthegeek/pySigma-backend-google-secops/issues/8)).
+   **Note:** pySigma checks regular expressions with Google's RE2 engine by default, which rejects some Python regex features such as lookaheads (`(?=...)`).
 
 2. Convert a Sigma rule to Google SecOps UDM query using sigma-cli:
 
